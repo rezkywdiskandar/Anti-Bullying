@@ -1,0 +1,1175 @@
+/* ==========================================================================
+   Ruang Pulih - Calm & Interactive Anti-Bullying Educational Site
+   Design Dials: ENERGY 1 / RHYTHM 2 / MOTION 1
+   Palette: Soft Linen + Forest Sage + Quiet Stone + Muted Clay Accent (Light Only)
+   ========================================================================== */
+
+:root {
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --surface-alt: #f2efe9;
+  --ink: #1f2925;
+  --muted: #55615c;
+  --border: rgba(31, 41, 37, 0.13);
+  --border-strong: rgba(31, 41, 37, 0.24);
+
+  /* Core & Accent Palette */
+  --sage: #2d6a5b;
+  --sage-ink: #ffffff;
+  --sage-tint: #e6efe9;
+  --sage-tint-ink: #1b4339;
+  --accent-bg: #a8543b;
+  --accent-fg: #ffffff;
+  --accent-text: #8f422b;
+  --accent-tint: #f7ece8;
+  --accent-tint-ink: #6e311f;
+
+  --focus-ring: #2d6a5b;
+  --shadow-soft: 0 4px 20px rgba(31, 41, 37, 0.05);
+
+  --radius-card: 14px;
+  --radius-control: 8px;
+
+  --font-display: 'Lora', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  --container-max: 1060px;
+  --gutter: clamp(1.15rem, 3.5vw, 2.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0 0 0.7rem;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0 0 0.9rem;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+/* R-39: Cursor affordance */
+a[href],
+button,
+summary,
+select,
+label[for],
+input[type='checkbox'],
+input[type='radio'],
+[role='button'],
+[role='tab'],
+[role='switch'] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* R-32: Focus indicator */
+:focus-visible {
+  outline: 2.5px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--sage);
+  color: var(--sage-ink);
+  font-weight: 600;
+  padding: 0.75rem 1.25rem;
+  z-index: 1000;
+  text-decoration: none;
+  border-radius: var(--radius-control);
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+.container {
+  width: min(100% - (var(--gutter) * 2), var(--container-max));
+  margin-inline: auto;
+}
+
+.section-kicker {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--sage);
+  margin-bottom: 0.45rem;
+}
+
+.section-title {
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  margin-bottom: 0.65rem;
+}
+
+.section-lead {
+  font-size: 1.02rem;
+  color: var(--muted);
+  max-width: 56ch;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem 1.3rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-control);
+  border: 1px solid transparent;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.btn-primary {
+  background: var(--sage);
+  color: var(--sage-ink);
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-alt);
+}
+
+.btn-soft {
+  background: var(--sage-tint);
+  color: var(--sage-tint-ink);
+  border-color: var(--border);
+}
+
+.btn-soft:hover:not(:disabled) {
+  border-color: var(--sage);
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 68px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  min-height: 44px;
+}
+
+.logo-placeholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.15rem 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: var(--sage-tint);
+  color: var(--sage-tint-ink);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.nav-desktop {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.94rem;
+  border-radius: var(--radius-control);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover {
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.45rem 0.9rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.nav-mobile-drawer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.75rem var(--gutter) 1.25rem;
+}
+
+.nav-mobile-drawer[hidden] {
+  display: none;
+}
+
+.nav-mobile-list {
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.nav-mobile-list a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.6rem 0.85rem;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: var(--radius-control);
+}
+
+.nav-mobile-list a:hover {
+  background: var(--surface-alt);
+}
+
+/* ==========================================================================
+   Section 1: Calm Hero
+   ========================================================================== */
+.hero-section {
+  padding: clamp(2.75rem, 5.5vw, 5rem) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 5vw, 3.75rem);
+  align-items: center;
+}
+
+.hero-headline {
+  font-size: clamp(2.05rem, 4vw, 3.2rem);
+  line-height: 1.16;
+  margin-bottom: 1.1rem;
+}
+
+.hero-copy {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 46ch;
+  margin-bottom: 1.65rem;
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+/* ==========================================================================
+   Section 2 (#kenali): Peta Pola + Skala Situasi Interaktif
+   ========================================================================== */
+.kenali-section {
+  padding: clamp(3.25rem, 6vw, 5.25rem) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.kenali-header {
+  max-width: 60ch;
+  margin-bottom: 2.25rem;
+}
+
+.kenali-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.34fr) minmax(0, 0.66fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.specimen-tablist {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.specimen-tab {
+  width: 100%;
+  text-align: left;
+  min-height: 52px;
+  padding: 0.8rem 1rem;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-body);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.specimen-tab:hover {
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+
+.specimen-tab[aria-selected='true'] {
+  background: var(--sage-tint);
+  color: var(--sage-tint-ink);
+  border-color: rgba(45, 106, 91, 0.25);
+}
+
+.specimen-num {
+  font-size: 0.82rem;
+  font-weight: 700;
+  opacity: 0.75;
+}
+
+.specimen-name {
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+.specimen-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  padding: clamp(1.4rem, 3vw, 2.15rem);
+}
+
+.specimen-visual-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+  gap: 1.5rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.specimen-scene-box {
+  background: var(--surface-alt);
+  border-radius: var(--radius-control);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+}
+
+.specimen-scene-box svg {
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+}
+
+.specimen-title {
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  margin-bottom: 0.5rem;
+}
+
+.specimen-summary {
+  color: var(--muted);
+  font-size: 0.96rem;
+  margin: 0;
+}
+
+/* Interactive 3-Level Scale Meter: Sehat -> Mengganggu -> Perundungan */
+.scale-widget {
+  padding: 1.15rem 1.25rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+
+.scale-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.scale-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.scale-btn {
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+
+.scale-btn[aria-pressed='true'][data-level='sehat'] {
+  background: var(--sage);
+  color: var(--sage-ink);
+  border-color: var(--sage);
+}
+
+.scale-btn[aria-pressed='true'][data-level='waspada'] {
+  background: var(--sage-tint);
+  color: var(--sage-tint-ink);
+  border-color: var(--sage);
+}
+
+.scale-btn[aria-pressed='true'][data-level='bully'] {
+  background: var(--accent-bg);
+  color: var(--accent-fg);
+  border-color: var(--accent-bg);
+}
+
+.scale-track {
+  height: 8px;
+  background: var(--surface-alt);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 0.85rem;
+}
+
+.scale-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--accent-bg);
+  transition: width 0.22s ease, background-color 0.22s ease;
+}
+
+.scale-example {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Section 3 (#mitos): Kuis Interaktif Fakta atau Mitos (1 Kartu Per Layar)
+   ========================================================================== */
+.mitos-section {
+  padding: clamp(3.25rem, 6vw, 5.25rem) 0;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+}
+
+.quiz-shell {
+  max-width: 740px;
+  margin-inline: auto;
+}
+
+.quiz-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.quiz-score-pill {
+  padding: 0.4rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--sage);
+}
+
+.quiz-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  padding: clamp(1.5rem, 3.5vw, 2.35rem);
+}
+
+.quiz-progress-bar {
+  height: 6px;
+  background: var(--surface-alt);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 1.35rem;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  width: 20%;
+  background: var(--sage);
+  transition: width 0.22s ease;
+}
+
+.quiz-meta {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.quiz-statement {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  line-height: 1.35;
+  margin-bottom: 1.5rem;
+}
+
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.quiz-choice-btn {
+  flex: 1;
+  min-width: 150px;
+  min-height: 48px;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.quiz-choice-btn:hover:not(:disabled) {
+  background: var(--sage-tint);
+  border-color: var(--sage);
+}
+
+.quiz-choice-btn.is-correct {
+  background: var(--sage);
+  color: var(--sage-ink);
+  border-color: var(--sage);
+}
+
+.quiz-choice-btn.is-wrong {
+  background: var(--accent-tint);
+  color: var(--accent-tint-ink);
+  border-color: var(--accent-bg);
+}
+
+.quiz-feedback {
+  margin-top: 1.35rem;
+  padding: 1.1rem 1.2rem;
+  background: var(--bg);
+  border-left: 3px solid var(--sage);
+  border-radius: 6px;
+}
+
+.quiz-feedback[hidden] {
+  display: none;
+}
+
+.quiz-feedback-title {
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.quiz-next-row {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.quiz-summary[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   Section 4 (#simulator): Simulator Chat & Adegan + Kartu Aksi 5D Interaktif
+   ========================================================================== */
+.simulator-section {
+  background: var(--bg);
+  padding: clamp(3.25rem, 6vw, 5.25rem) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.simulator-stage {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.sim-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  padding: clamp(1.35rem, 3vw, 2rem);
+}
+
+.sim-progress-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.sim-step-counter {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--sage);
+}
+
+.sim-scenario-dots {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.sim-jump-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.35rem 0.7rem;
+  background: var(--surface-alt);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  font-weight: 600;
+}
+
+.sim-jump-btn[aria-current='step'] {
+  background: var(--sage);
+  color: var(--sage-ink);
+  border-color: var(--sage);
+}
+
+/* Visual Scene / Chat Mockup inside Simulator */
+.sim-visual-mock {
+  background: var(--surface-alt);
+  border-radius: var(--radius-card);
+  padding: 1.1rem;
+  margin-bottom: 1.2rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.chat-bubble {
+  max-width: 88%;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.chat-bubble-author {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 0.15rem;
+}
+
+.chat-bubble.is-you {
+  justify-self: end;
+  background: var(--sage-tint);
+  color: var(--sage-tint-ink);
+  border-color: rgba(45, 106, 91, 0.25);
+}
+
+.chat-bubble.is-alert {
+  border-left: 3px solid var(--accent-bg);
+}
+
+.sim-choices {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.sim-choice-btn {
+  width: 100%;
+  text-align: left;
+  min-height: 48px;
+  padding: 0.8rem 1rem;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 500;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.sim-choice-btn:hover {
+  border-color: var(--sage);
+  background: var(--surface-alt);
+}
+
+.sim-choice-btn[aria-pressed='true'] {
+  border-color: var(--sage);
+  background: var(--sage-tint);
+  color: var(--sage-tint-ink);
+  font-weight: 600;
+}
+
+.sim-feedback {
+  margin-top: 1.15rem;
+  padding: 1rem 1.15rem;
+  background: var(--surface-alt);
+  border-left: 3px solid var(--sage);
+  border-radius: 6px;
+}
+
+.sim-feedback[hidden] {
+  display: none;
+}
+
+.sim-feedback-title {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.sim-feedback-actions {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* Interactive 5D Toolkit Side Panel */
+.five-d-panel {
+  background: var(--surface-alt);
+  border-radius: var(--radius-card);
+  padding: 1.4rem;
+}
+
+.five-d-buttons {
+  display: grid;
+  gap: 0.55rem;
+  margin: 1rem 0;
+}
+
+.five-d-btn {
+  width: 100%;
+  text-align: left;
+  min-height: 48px;
+  padding: 0.7rem 0.95rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.five-d-btn.is-active,
+.five-d-btn[aria-expanded='true'] {
+  border-color: var(--sage);
+  background: var(--sage-tint);
+  color: var(--sage-tint-ink);
+  font-weight: 600;
+}
+
+.five-d-script-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: 1rem;
+}
+
+.five-d-script-box p {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-bottom: 0.65rem;
+}
+
+.five-d-quote {
+  display: block;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 0.65rem 0.85rem;
+  background: var(--bg);
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+  font-size: 0.92rem;
+}
+
+.copy-feedback {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--sage);
+  margin-left: 0.5rem;
+}
+
+/* ==========================================================================
+   Section 5 (#cek): Cek Situasi Interaktif (3 Sakelar -> Aksi + Kalimat Pembuka)
+   ========================================================================== */
+.cek-section {
+  padding: clamp(3.25rem, 6vw, 5.25rem) 0;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+}
+
+.cek-grid {
+  margin-top: 1.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.cek-switches {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.switch-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 1rem 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.switch-label {
+  font-weight: 600;
+  font-size: 0.96rem;
+}
+
+.switch-sub {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.switch-toggle {
+  flex-shrink: 0;
+  min-width: 72px;
+  min-height: 44px;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.switch-toggle[aria-checked='true'] {
+  background: var(--sage);
+  color: var(--sage-ink);
+  border-color: var(--sage);
+}
+
+.cek-result-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  padding: clamp(1.35rem, 3vw, 2rem);
+}
+
+.cek-badge {
+  display: inline-block;
+  padding: 0.22rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--sage-tint);
+  color: var(--sage-tint-ink);
+  margin-bottom: 0.75rem;
+}
+
+.cek-badge.is-alert {
+  background: var(--accent-tint);
+  color: var(--accent-tint-ink);
+}
+
+.cek-opener-box {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+
+.cek-opener-box[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   Section 6 (#tanya): FAQ Singkat & Footer
+   ========================================================================== */
+.faq-section {
+  padding: clamp(3rem, 5.5vw, 4.5rem) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.faq-list {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+
+.faq-trigger {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.95rem 1.15rem;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.faq-icon {
+  font-size: 1.2rem;
+  color: var(--sage);
+  flex-shrink: 0;
+}
+
+.faq-answer {
+  padding: 0 1.15rem 1rem;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.faq-answer p {
+  margin: 0;
+}
+
+.faq-answer[hidden] {
+  display: none;
+}
+
+.site-footer {
+  padding: 2.25rem 0;
+  background: var(--bg);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-note {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-top: 0.7rem;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 41, 37, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 900;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-dialog {
+  width: min(100%, 500px);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  padding: 1.6rem;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.modal-close {
+  min-height: 44px;
+  min-width: 44px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Responsive Breakpoints (R-03) */
+@media (max-width: 940px) {
+  .hero-grid,
+  .kenali-layout,
+  .specimen-visual-stage,
+  .simulator-stage,
+  .cek-grid,
+  .faq-layout,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav-desktop {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+}

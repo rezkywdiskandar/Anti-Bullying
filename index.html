@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruang Pulih: Panduan Interaktif Anti-Perundungan Pelajar</title>
+  <meta name="description" content="Panduan interaktif anti-perundungan yang tenang untuk pelajar SMP dan SMA: uji skala situasi, kuis fakta vs mitos, simulator chat, dan cek kondisi cepat.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="#top" aria-label="Ruang Pulih beranda">
+        <span>Ruang Pulih</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navigasi utama">
+        <a class="nav-link" href="#kenali">Kenali Pola</a>
+        <a class="nav-link" href="#mitos">Kuis Mitos</a>
+        <a class="nav-link" href="#simulator">Simulator Chat</a>
+        <a class="nav-link" href="#cek">Cek Situasi</a>
+        <a class="nav-link" href="#tanya">Tanya Jawab</a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+        aria-label="Buka menu navigasi">
+        Menu
+      </button>
+    </div>
+
+    <nav id="mobileDrawer" class="nav-mobile-drawer" aria-label="Navigasi seluler" hidden>
+      <ul class="nav-mobile-list">
+        <li><a href="#kenali">Kenali Pola</a></li>
+        <li><a href="#mitos">Kuis Fakta vs Mitos</a></li>
+        <li><a href="#simulator">Simulator Chat &amp; Situasi</a></li>
+        <li><a href="#cek">Cek Situasi</a></li>
+        <li><a href="#tanya">Tanya Jawab</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Section 1: Calm Hero -->
+    <section id="top" class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-headline">
+            Kamu berhak merasa aman di kelas maupun di ruang digital.
+          </h1>
+          <p class="hero-copy">
+            Kenali batas candaan, uji responmu lewat simulator chat, dan pelajari langkah tenang saat menghadapi perundungan di SMP atau SMA.
+          </p>
+
+          <div class="hero-cta-group">
+            <a class="btn btn-primary" href="#kenali">Coba Skala Interaktif</a>
+            <button type="button" class="btn btn-secondary" id="openQuickSafety">
+              Butuh Langkah Cepat Sekarang?
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <img
+            src="assets/hero-zine.svg"
+            width="560"
+            height="440"
+            fetchpriority="high"
+            alt="Ilustrasi lembut berbentuk lengkung pelindung dan dialog yang saling mendukung">
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Peta Pola + Skala Situasi Interaktif -->
+    <section id="kenali" class="kenali-section">
+      <div class="container">
+        <div class="kenali-header">
+          <span class="section-kicker">01 · Eksplorasi Visual</span>
+          <h2 class="section-title">Geser tingkat situasinya untuk melihat batasnya.</h2>
+          <p class="section-lead">
+            Pilih bentuk perundungan di kiri, lalu klik tingkat situasi di kanan untuk melihat contoh nyatanya.
+          </p>
+        </div>
+
+        <div class="kenali-layout">
+          <div class="specimen-tablist" role="tablist" aria-label="Kategori bentuk perundungan">
+            <button type="button" class="specimen-tab" role="tab" id="tab-verbal" aria-selected="true" aria-controls="specimenPanel" data-specimen="verbal">
+              <span class="specimen-num">01</span>
+              <span class="specimen-name">Verbal &amp; Julukan</span>
+            </button>
+            <button type="button" class="specimen-tab" role="tab" id="tab-sosial" aria-selected="false" aria-controls="specimenPanel" data-specimen="sosial">
+              <span class="specimen-num">02</span>
+              <span class="specimen-name">Sosial &amp; Pengucilan</span>
+            </button>
+            <button type="button" class="specimen-tab" role="tab" id="tab-fisik" aria-selected="false" aria-controls="specimenPanel" data-specimen="fisik">
+              <span class="specimen-num">03</span>
+              <span class="specimen-name">Fisik &amp; Barang</span>
+            </button>
+            <button type="button" class="specimen-tab" role="tab" id="tab-siber" aria-selected="false" aria-controls="specimenPanel" data-specimen="siber">
+              <span class="specimen-num">04</span>
+              <span class="specimen-name">Siber &amp; Grup Chat</span>
+            </button>
+          </div>
+
+          <div class="specimen-panel" id="specimenPanel" role="tabpanel" aria-labelledby="tab-verbal" tabindex="0">
+            <div class="specimen-visual-stage">
+              <div class="specimen-scene-box" id="specimenScene" aria-hidden="true"></div>
+              <div>
+                <h3 class="specimen-title" id="specimenTitle">Verbal &amp; Julukan</h3>
+                <p class="specimen-summary" id="specimenSummary">
+                  Ucapan yang menyerang fisik, keluarga, atau cara bicara teman secara berulang.
+                </p>
+              </div>
+            </div>
+
+            <div class="scale-widget">
+              <div class="scale-top-row">
+                <strong>Pilih tingkat situasi:</strong>
+                <div class="scale-buttons" role="group" aria-label="Tingkat situasi">
+                  <button type="button" class="scale-btn" data-level="sehat" aria-pressed="false">Sehat</button>
+                  <button type="button" class="scale-btn" data-level="waspada" aria-pressed="false">Mulai Mengganggu</button>
+                  <button type="button" class="scale-btn" data-level="bully" aria-pressed="true">Perundungan</button>
+                </div>
+              </div>
+              <div class="scale-track" aria-hidden="true">
+                <div class="scale-fill" id="scaleFill"></div>
+              </div>
+              <p class="scale-example" id="scaleExample">
+                Julukan tetap diteriakkan di depan kelas walau temanmu sudah diam, menunduk, atau meminta berhenti.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Kuis Interaktif Fakta vs Mitos -->
+    <section id="mitos" class="mitos-section">
+      <div class="container quiz-shell">
+        <div class="quiz-header">
+          <div>
+            <span class="section-kicker">02 · Kuis Cepat</span>
+            <h2 class="section-title">Fakta atau Mitos?</h2>
+          </div>
+          <div class="quiz-score-pill" id="quizScore" aria-live="polite">Benar: 0 dari 5</div>
+        </div>
+
+        <div class="quiz-card" id="quizCard">
+          <div class="quiz-progress-bar" aria-hidden="true">
+            <div class="quiz-progress-fill" id="quizProgressFill"></div>
+          </div>
+
+          <div id="quizQuestionView">
+            <p class="quiz-meta" id="quizMeta">Kartu 1 dari 5 · Di Sekolah</p>
+            <h3 class="quiz-statement" id="quizStatement">
+              "Cuma bercanda biar akrab, kalau marah berarti terlalu sensitif."
+            </h3>
+
+            <div class="quiz-actions">
+              <button type="button" class="quiz-choice-btn" id="btnChooseMitos" data-answer="mitos">Ini Mitos</button>
+              <button type="button" class="quiz-choice-btn" id="btnChooseFakta" data-answer="fakta">Ini Fakta</button>
+            </div>
+
+            <div class="quiz-feedback" id="quizFeedback" hidden aria-live="polite">
+              <p class="quiz-feedback-title" id="quizFeedbackTitle"></p>
+              <p id="quizFeedbackText"></p>
+              <div class="quiz-next-row">
+                <button type="button" class="btn btn-primary" id="quizNextBtn">Kartu Berikutnya</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="quizSummaryView" class="quiz-summary" hidden aria-live="polite">
+            <h3 id="quizSummaryTitle">Kuis Selesai</h3>
+            <p id="quizSummaryBody"></p>
+            <button type="button" class="btn btn-primary" id="quizRestartBtn">Mainkan Ulang Kuis</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Simulator Chat Visual & Kartu Aksi 5D -->
+    <section id="simulator" class="simulator-section">
+      <div class="container">
+        <span class="section-kicker">03 · Latihan Situasi</span>
+        <h2 class="section-title">Pilih balasanmu dan lihat dampaknya di layar.</h2>
+        <p class="section-lead">
+          Uji pilihanmu pada 3 skenario nyata, lalu klik strategi 5D di sebelah kanan untuk menyalin kalimat siap pakai.
+        </p>
+
+        <div class="simulator-stage">
+          <div class="sim-card" aria-live="polite">
+            <div class="sim-progress-row">
+              <span class="sim-step-counter" id="simCounter">Skenario 1 dari 3 · Grup WhatsApp Kelas</span>
+              <div class="sim-scenario-dots" role="group" aria-label="Pilih nomor skenario">
+                <button type="button" class="sim-jump-btn" data-scenario="0" aria-current="step">01</button>
+                <button type="button" class="sim-jump-btn" data-scenario="1">02</button>
+                <button type="button" class="sim-jump-btn" data-scenario="2">03</button>
+              </div>
+            </div>
+
+            <div class="sim-visual-mock" id="simVisualMock"></div>
+
+            <div class="sim-choices" id="simChoices"></div>
+
+            <div class="sim-feedback" id="simFeedback" hidden>
+              <h3 class="sim-feedback-title" id="simFeedbackTitle"></h3>
+              <p id="simFeedbackBody"></p>
+              <div class="sim-feedback-actions">
+                <button type="button" class="btn btn-primary" id="simNextBtn">Lanjut Skenario Berikutnya</button>
+                <button type="button" class="btn btn-secondary" id="simResetBtn">Ulangi Skenario Ini</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="five-d-panel" aria-label="Kartu Kalimat Metode 5D">
+            <h3>Pilih Cara Aman (Metode 5D)</h3>
+            <div class="five-d-buttons" id="fiveDButtons">
+              <button type="button" class="five-d-btn" data-5d="distract" aria-expanded="true">
+                <span>1. Distract (Alihkan Topik)</span>
+                <span aria-hidden="true">+</span>
+              </button>
+              <button type="button" class="five-d-btn" data-5d="delegate" aria-expanded="false">
+                <span>2. Delegate (Libatkan Orang Lain)</span>
+                <span aria-hidden="true">+</span>
+              </button>
+              <button type="button" class="five-d-btn" data-5d="document" aria-expanded="false">
+                <span>3. Document (Simpan Bukti)</span>
+                <span aria-hidden="true">+</span>
+              </button>
+              <button type="button" class="five-d-btn" data-5d="delay" aria-expanded="false">
+                <span>4. Delay (Dampingi Setelahnya)</span>
+                <span aria-hidden="true">+</span>
+              </button>
+              <button type="button" class="five-d-btn" data-5d="direct" aria-expanded="false">
+                <span>5. Direct (Tegur Singkat &amp; Aman)</span>
+                <span aria-hidden="true">+</span>
+              </button>
+            </div>
+
+            <div class="five-d-script-box" aria-live="polite">
+              <p id="fiveDDesc">Pecah perhatian pelaku tanpa memicu perdebatan langsung.</p>
+              <span class="five-d-quote" id="fiveDQuote">
+                "Eh, tugas kelompok yang halaman 12 jadi dikumpulin jam berapa ya?"
+              </span>
+              <div>
+                <button type="button" class="btn btn-soft" id="copyFiveDBtn">Salin Contoh Kalimat</button>
+                <span class="copy-feedback" id="copyFiveDStatus" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Cek Situasi Interaktif (3 Sakelar) -->
+    <section id="cek" class="cek-section">
+      <div class="container">
+        <span class="section-kicker">04 · Cek Kondisi Cepat</span>
+        <h2 class="section-title">Bingung apakah yang kamu alami sudah kelewatan?</h2>
+        <p class="section-lead">
+          Aktifkan sakelar yang sesuai dengan kejadian yang kamu atau temanmu alami saat ini.
+        </p>
+
+        <div class="cek-grid">
+          <div class="cek-switches">
+            <div class="switch-card">
+              <div class="switch-label">
+                Sengaja menyakiti atau mempermalukan
+                <span class="switch-sub">Bukan ketidaksengajaan sesaat</span>
+              </div>
+              <button type="button" class="switch-toggle" role="switch" aria-checked="false" id="swIntent" aria-label="Sengaja menyakiti atau mempermalukan">Tidak</button>
+            </div>
+
+            <div class="switch-card">
+              <div class="switch-label">
+                Terjadi berulang kali
+                <span class="switch-sub">Sudah lebih dari satu kali atau terus berlanjut</span>
+              </div>
+              <button type="button" class="switch-toggle" role="switch" aria-checked="false" id="swRepeat" aria-label="Terjadi berulang kali">Tidak</button>
+            </div>
+
+            <div class="switch-card">
+              <div class="switch-label">
+                Membuatmu takut atau kalah jumlah
+                <span class="switch-sub">Sulit menghentikan sendiri karena terpojok</span>
+              </div>
+              <button type="button" class="switch-toggle" role="switch" aria-checked="false" id="swPower" aria-label="Membuatmu takut atau kalah jumlah">Tidak</button>
+            </div>
+          </div>
+
+          <div class="cek-result-card" aria-live="polite">
+            <span class="cek-badge" id="cekBadge">Belum ada sakelar aktif</span>
+            <h3 id="cekTitle">Nyalakan sakelar di samping untuk melihat pembacaan situasinya.</h3>
+            <p id="cekDesc">
+              Penilaian singkat ini membantumu membedakan gesekan pertemanan biasa dengan pola perundungan yang perlu dukungan.
+            </p>
+            <div class="cek-opener-box" id="cekOpenerBox" hidden>
+              <strong>Kalimat pembuka untuk bicara ke guru BK atau orang tua:</strong>
+              <p id="cekOpenerText" style="margin: 0.45rem 0 0.75rem;"></p>
+              <button type="button" class="btn btn-soft" id="copyOpenerBtn">Salin Kalimat Pembuka</button>
+              <span class="copy-feedback" id="copyOpenerStatus" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Tanya Jawab Singkat -->
+    <section id="tanya" class="faq-section">
+      <div class="container faq-layout">
+        <div>
+          <span class="section-kicker">05 · Tanya Jawab</span>
+          <h2 class="section-title">Pertanyaan yang paling sering muncul.</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-1">
+              <span>Bagaimana jika pelakunya bilang "cuma bercanda"?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-1" hidden>
+              <p>Candaan sehat berhenti begitu salah satu pihak tidak nyaman. Jika tetap diulang setelah kamu terdiam atau menolak, itu sudah melewati batas.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-2">
+              <span>Apakah saksi wajib menegur pelaku secara langsung?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-2" hidden>
+              <p>Tidak wajib. Kamu bisa memakai cara yang lebih aman seperti mengalihkan topik, mengajak korban menjauh, atau mendampinginya setelah kejadian.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-3">
+              <span>Apakah interaksi kuis dan sakelar di situs ini direkam?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-3" hidden>
+              <p>Tidak. Seluruh interaksi berjalan langsung di browser tanpa mengirim data ke server mana pun.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand-mark" href="#top">
+          <span>Ruang Pulih</span>
+        </a>
+        <p class="footer-note">
+          Draft edukasi interaktif anti-perundungan untuk pelajar SMP dan SMA tanpa angka statistik atau testimoni fiktif.
+        </p>
+      </div>
+
+      <div>
+        <ul class="footer-links" aria-label="Tautan bagian halaman">
+          <li><a href="#kenali">Kenali Pola</a></li>
+          <li><a href="#mitos">Kuis Mitos</a></li>
+          <li><a href="#simulator">Simulator Chat</a></li>
+          <li><a href="#cek">Cek Situasi</a></li>
+          <li><a href="#tanya">Tanya Jawab</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick Safety Dialog -->
+  <div id="safetyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="safetyModalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="safetyModalTitle">Langkah Cepat Jika Terjadi Hari Ini</h2>
+        <button type="button" class="modal-close" id="closeSafetyModal" aria-label="Tutup panduan cepat">&times;</button>
+      </div>
+      <p>Tarik napas pelan terlebih dahulu. Lakukan 3 langkah aman ini secara berurutan:</p>
+
+        <li><strong>Menjauh ke area aman:</strong> pindah ke ruang guru, perpustakaan, atau dekat orang dewasa yang tepercaya.</li>
+        <li><strong>Simpan bukti:</strong> ambil tangkapan layar chat atau catat waktu kejadian sebelum membalas emosi pelaku.</li>
+        <li><strong>Beri tahu satu orang dewasa:</strong> hubungi orang tua, wali kelas, atau guru BK hari ini juga.</li>
+      </ol>
+      <a class="btn btn-primary" href="#cek" id="modalGoCheckBtn">Cek Situasi Sekarang</a>
+    </div>
+  </div>
+</body>
+</html>
